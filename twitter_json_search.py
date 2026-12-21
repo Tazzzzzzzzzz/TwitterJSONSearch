@@ -42,7 +42,7 @@ def displayJSON(filename):
         for row in data_file:
             data = json.loads(row)
             #displays content from json file
-            StringToScroll = "Place Full Name: "+data['place']['fullName'],"Country: ["+data['place']['countryCode']+ "]Date: " + data['createdAt']['$date'] + " latitude:[" + str(data['geoLocation']['latitude'])+ "] longitude:[" + str(data['geoLocation']['latitude']) + " ]Tweet Text:" + data['text'] +  "\n ...... Next Record ........\n"          
+            StringToScroll = "Place Full Name: "+data['place']['fullName'],"Country: ["+data['place']['countryCode']+ "]Date: " + data['createdAt']['$date'] + " latitude:[" + str(data['geoLocation']['latitude'])+ "] longitude:[" + str(data['geoLocation']['longitude']) + " ]Tweet Text:" + data['text'] +  "\n ...... Next Record ........\n"          
             createdAt= data['createdAt']['$date']
             #prints to console
             print("Geo-Location "+str(data['geoLocation']['latitude']))
@@ -95,7 +95,7 @@ def ComboSearch(filename):
     violence = ["stabbed","knife","attack","butcherd"]
     fraud = ["fraud","forgery","credit","bank"]
     #configures the map
-    map_osm = folium.Map(location=[53.472328361821766,-2.23959064483645],zoom_start=6, tiles='Stamen Terrain')
+    map_osm = folium.Map(location=[53.472328361821766,-2.23959064483645],zoom_start=6, tiles='OpenStreetMap')
     #gets selection from combobox
     searchkeyword = win.myWord.get()
     #if statement to check whats been selected
@@ -205,7 +205,8 @@ def DensitySearch(filename):
             longg = data['geoLocation']['longitude']
             #appends array to include location as list
             datas.append([latt,longg])
-            plugins.HeatMap(datas, min_opacity = 10, max_val = 100).add_to(map_osm)
+        #adds one heat map layer once every point is loaded
+        plugins.HeatMap(datas, min_opacity = 0.4).add_to(map_osm)
         #saves map
         map_osm.save('heatmap.html')
                        
