@@ -30,7 +30,7 @@ pip install folium
 python twitter_json_search.py
 ```
 
-The default map centre is Manchester, UK.
+Maps open on a world view and zoom to fit the plotted tweets.
 
 ## Limitations and ethics
 

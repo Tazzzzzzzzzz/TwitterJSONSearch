@@ -17,6 +17,18 @@ from folium.plugins import HeatMap
 #tooltip for folium marker
 tooltip = 'Click for more info'
 
+# Maps start on a world view, then zoom to fit whatever points were plotted
+WORLD_VIEW = [20, 0]
+
+def save_map(map_osm, path, points=None):
+    if points is None:
+        points = [c.location for c in map_osm._children.values() if isinstance(c, folium.Marker)]
+    if points:
+        lats = [p[0] for p in points]
+        longs = [p[1] for p in points]
+        map_osm.fit_bounds([[min(lats), min(longs)], [max(lats), max(longs)]])
+    map_osm.save(path)
+
 
 # Create instance
 win = tk.Tk()
@@ -56,7 +68,7 @@ def displayJSON(filename):
 #fucntion to searchjson file
 def SearchJSON(filename):
     #configures map
-    map_osm = folium.Map(location=[53.472328361821766,-2.23959064483645])
+    map_osm = folium.Map(location=WORLD_VIEW, zoom_start=2)
     #gets user input from text box
     searchkeyword = name.get()
     #displays keyword in console
@@ -84,7 +96,7 @@ def SearchJSON(filename):
                 #error message
                 print("Nothing Found")
     #saves map
-    map_osm.save('plotted.html')
+    save_map(map_osm, 'plotted.html')
             
 
 
@@ -95,7 +107,7 @@ def ComboSearch(filename):
     violence = ["stabbed","knife","attack","butcherd"]
     fraud = ["fraud","forgery","credit","bank"]
     #configures the map
-    map_osm = folium.Map(location=[53.472328361821766,-2.23959064483645],zoom_start=6, tiles='OpenStreetMap')
+    map_osm = folium.Map(location=WORLD_VIEW, zoom_start=2, tiles='OpenStreetMap')
     #gets selection from combobox
     searchkeyword = win.myWord.get()
     #if statement to check whats been selected
@@ -121,7 +133,7 @@ def ComboSearch(filename):
                     else:
                         print("Nothing Found")
                 
-        map_osm.save('plotted.html')
+        save_map(map_osm, 'plotted.html')
     #if statement for combo box selection being drugs
     if searchkeyword == 'Drugs':
         with open(filename, encoding='utf-8')as data_file:
@@ -142,7 +154,7 @@ def ComboSearch(filename):
                 else:
                     print("Nothing Found")
                 
-        map_osm.save('plotted.html')
+        save_map(map_osm, 'plotted.html')
         
     #if statement for combo box selection being fraud
     if searchkeyword == 'Fraud':
@@ -163,7 +175,7 @@ def ComboSearch(filename):
                 else:
                     print("Nothing Found")
         #saves map            
-        map_osm.save('plotted.html')
+        save_map(map_osm, 'plotted.html')
         
 #function to show plotted results     
 def ShowPlottedSearchResults():
@@ -195,7 +207,7 @@ def DensitySearch(filename):
     #makes an array
     datas = []
     #sets up folium
-    map_osm = folium.Map(location=[53.472328361821766,-2.23959064483645],control_scale = True,zoom_start=11)
+    map_osm = folium.Map(location=WORLD_VIEW, control_scale = True, zoom_start=2)
     #opens file
     with open(filename,'r', encoding='utf-8') as data_file:
         for row in data_file:
@@ -208,7 +220,7 @@ def DensitySearch(filename):
         #adds one heat map layer once every point is loaded
         plugins.HeatMap(datas, min_opacity = 0.4).add_to(map_osm)
         #saves map
-        map_osm.save('heatmap.html')
+        save_map(map_osm, 'heatmap.html', datas)
                        
 
                
